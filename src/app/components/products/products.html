@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- Sidebar Filter -->
+    <div class="col-md-3">
+      <h5>Categories</h5>
+      <ul class="list-group">
+        <li class="list-group-item"
+            [class.active]="selectedCategory === ''"
+            (click)="filterByCategory('')">
+          All
+        </li>
+        <li class="list-group-item"
+            *ngFor="let cat of categories"
+            [class.active]="selectedCategory === cat"
+            (click)="filterByCategory(cat)">
+          {{ cat }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Products List -->
+    <div class="col-md-9">
+      <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let product of products">
+          <div class="card h-100 shadow-sm">
+            <img [src]="product.image || product.thumbnail" class="card-img-top" [alt]="product.title" style="height:200px; object-fit:contain;">
+            <div class="card-body">
+              <h6 class="card-title">{{ product.title | slice:0:40 }}...</h6>
+              <p class="text-success fw-bold">$ {{ product.price }}</p>
+              <button class="btn btn-sm btn-primary me-2" (click)="addToCart(product)">Add to Cart</button>
+              <a [routerLink]="['/product', product.id]" class="btn btn-sm btn-outline-dark">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

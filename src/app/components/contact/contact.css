@@ -1,0 +1,46 @@
+#cont
+{
+    margin-top: 5em;
+}
+/* Info Cards */
+.info-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid orange;
+}
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* Form */
+form {
+  background-color: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+form:hover {
+  transform: translateY(-5px);
+}
+
+form input, textarea
+{
+    border: 1px solid orange;
+}
+/* Map */
+.map-container {
+  height: 100%;
+  min-height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Buttons */
+button.btn-primary {
+  transition: all 0.3s ease;
+}
+button.btn-primary:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+

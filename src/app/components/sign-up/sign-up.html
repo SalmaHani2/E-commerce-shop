@@ -1,0 +1,36 @@
+<div [class.dark-mode]="isDarkMode" style="max-width: 400px; margin: 50px auto; padding: 20px; background-color: white;">
+  <h2 style="color: #007bff;">Sign Up</h2>
+  <form (ngSubmit)="onSignup()">
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Full Name"
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #007bff; border-radius: 5px;" required>
+    <input type="email" [(ngModel)]="email" name="email" placeholder="Email"
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #007bff; border-radius: 5px;" required>
+    <input type="password" [(ngModel)]="password" name="password" placeholder="Password"
+           style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #007bff; border-radius: 5px;" required>
+    <button type="submit" style="width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+      Sign Up
+    </button>
+  </form>
+
+  <p class="text-center mt-3">
+    Already have an account? 
+    <a routerLink="/login">Login</a>
+  </p>
+</div>
+
+  <!-- Toast Notification -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+  <div id="signupToast" class="toast align-items-center text-bg-success border-0" role="alert"  aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        Sign up successful! Redirecting to login...
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"
+        aria-label="Close"
+      ></button>
+    </div>
+  </div>
+</div>

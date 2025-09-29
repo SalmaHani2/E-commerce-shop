@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Products</h2>
+
+  <!-- Categories -->
+  <div class="mb-3">
+    <button class="btn btn-secondary btn-sm me-2" (click)="currentCategory=''; loadProducts()">
+      All
+    </button>
+    <button *ngFor="let cat of categories" class="btn btn-outline-primary btn-sm me-2"
+      (click)="currentCategory = cat; loadProducts()">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Product grid -->
+  <div class="row">
+    <div class="col-md-3 mb-4" *ngFor="let product of paginatedProducts">
+      <div class="card h-100 shadow-sm">
+        <img [src]="product.thumbnail || product.image || product.images?.[0]" class="card-img-top p-3" [alt]="product.title" />
+        <div class="card-body">
+          <h6 class="card-title text-truncate">{{ product.title }}</h6>
+          <p class="fw-bold">{{ product.price | currency }}</p>
+          <a [routerLink]="['/product', product.id]" class="btn btn-outline-dark btn-sm">Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages > 1" aria-label="Page navigation example">
+  <ul class="pagination justify-content-center">
+
+    <!-- Previous button -->
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button class="page-link" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
+        &laquo;
+      </button>
+    </li>
+
+    <!-- Page numbers -->
+    <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="currentPage === i + 1">
+      <button class="page-link" (click)="goToPage(i + 1)">{{ i + 1 }}</button>
+    </li>
+
+    <!-- Next button -->
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button class="page-link" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">
+        &raquo;
+      </button>
+    </li>
+
+  </ul>
+</nav>
+
+</div>
+
+

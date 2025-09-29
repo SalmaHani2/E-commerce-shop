@@ -1,0 +1,17 @@
+<div class="sold-container">
+  <h2>Sold Products</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Sold Date</th>
+    </tr>
+    <tr *ngFor="let product of soldProducts">
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.price }} EGP</td>
+      <td>{{ product.date }}</td>
+    </tr>
+  </table>
+</div>

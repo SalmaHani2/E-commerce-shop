@@ -1,0 +1,26 @@
+.sold-container {
+  padding: 20px;
+}
+
+.sold-container h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.sold-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fafafa;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sold-container th, 
+.sold-container td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.sold-container th {
+  background: #f0f0f0;
+}

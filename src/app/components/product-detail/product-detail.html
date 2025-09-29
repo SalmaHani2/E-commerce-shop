@@ -1,0 +1,101 @@
+<div class="container mt-4" *ngIf="product">
+  <div class="row">
+    <!-- Product Image -->
+    <div class="col-md-5">
+      <div class="border rounded p-2 text-center bg-light">
+        <img [src]="selectedImage || product.thumbnail || product.image || product.images?.[0]" class="img-fluid rounded" [alt]="product.title" />
+      </div>
+      <!-- Thumbnail gallery -->
+      <div class="d-flex justify-content-center mt-3 gap-2">
+        <img *ngFor="let img of product.images"
+             [src]="img"
+             (click)="selectedImage = img"
+             [class.border-primary]="selectedImage === img"
+             class="img-thumbnail"
+             style="width: 60px; height: 60px; object-fit: cover; cursor: pointer;">
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-md-7">
+      <h2>{{ product.title }}</h2>
+      <p class="text-muted">{{ product.category }}</p>
+      <h4 class="text-success">{{ product.price | currency }}</h4>
+      <p>{{ product.description }}</p>
+
+      <!-- Quantity Selector -->
+      <div class="d-flex align-items-center mb-3">
+        <label for="qty" class="me-2 fw-bold">Quantity:</label>
+        <input type="number" [(ngModel)]="quantity" id="qty" min="1"
+               class="form-control w-25">
+      </div>
+
+      <!-- Buttons -->
+      <button class="btn btn-warning me-2" (click)="addToCart(product, quantity)">
+        Add to Cart 🛒
+      </button>
+      <button class="btn btn-outline-primary" (click)="addToWishlist(product)">
+        ❤️ Add to Wishlist
+      </button>
+    </div>
+  </div>
+
+  <!-- More Products Section -->
+  <div class="mt-5">
+    <h3 class="mb-4">More Products You Might Like</h3>
+    <div class="row">
+      <div class="col-md-3 mb-4" *ngFor="let item of relatedProducts">
+        <div class="card h-100 shadow-sm">
+          <img [src]="item.thumbnail || item.image || item.images?.[0]" class="card-img-top" [alt]="item.title"
+               style="height: 180px; object-fit: cover;">
+          <div class="card-body">
+            <h6 class="card-title">{{ item.title | slice:0:30 }}...</h6>
+            <p class="text-success fw-bold">{{ item.price | currency }}</p>
+            <a [routerLink]="['/product', item.id]" class="btn btn-sm btn-outline-primary">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Section -->
+  <div class="mt-5">
+    <h3>Customer Reviews</h3>
+    <div *ngIf="reviews.length; else noReviews">
+      <div *ngFor="let review of reviews" class="border rounded p-3 mb-3 bg-light">
+        <h6>{{ review.name }} 
+          <span class="text-warning">
+            <i *ngFor="let star of [].constructor(review.rating)" class="bi bi-star-fill"></i>
+            <i *ngFor="let star of [].constructor(5 - review.rating)" class="bi bi-star"></i>
+          </span>
+        </h6>
+        <p class="mb-1">{{ review.comment }}</p>
+        <small class="text-muted">Posted on {{ review.date | date }}</small>
+      </div>
+    </div>
+
+    <ng-template #noReviews>
+      <p>No reviews yet. Be the first to review this product!</p>
+    </ng-template>
+
+    <!-- Add Review Form -->
+    <div class="mt-4">
+      <h5>Write a Review</h5>
+      <form (ngSubmit)="submitReview()">
+        <input type="text" [(ngModel)]="newReview.name" name="name" placeholder="Your Name"
+               class="form-control mb-2" required>
+        <select [(ngModel)]="newReview.rating" name="rating" class="form-control mb-2" required>
+          <option value="" disabled selected>Rating</option>
+          <option *ngFor="let r of [5,4,3,2,1]" [value]="r">{{ r }} Stars</option>
+        </select>
+        <textarea [(ngModel)]="newReview.comment" name="comment" rows="3"
+                  placeholder="Your review..." class="form-control mb-2" required></textarea>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
